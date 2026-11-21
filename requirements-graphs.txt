@@ -1,0 +1,7 @@
+# Optional offline exploratory Louvain analysis; not a GUI/CLI dependency.
+# Exact versions used in each experiment are recorded in protocol.json.
+numpy>=1.22
+scipy>=1.9
+scikit-learn>=1.2
+networkx>=3.0
+matplotlib>=3.6

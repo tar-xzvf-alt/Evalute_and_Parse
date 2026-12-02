@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Усовершенствования технологии сбора данных VK</title>
+  <desc id="desc">Пять уровней усовершенствования: фиксированный состав корпуса, адресное чтение годового периода, контроль меняющейся стены, восстановление после ограничений, изоляция ошибок по источнико-годам. Первые три уровня относятся к методике и ядру сборщика; ограниченные паузы и очередь отдельных источник-лет реализованы во внешних скриптах текущего сбора, не как единая функция GUI. Сравнение парных и одиночных заданий относится к фактически проведённым этапам массовой выгрузки.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#64748b"/></marker>
+    <style>
+      text {font-family:"DejaVu Sans",sans-serif;fill:#243348}
+      .title {font-size:32px;font-weight:700}
+      .head {font-size:22px;font-weight:700}
+      .body {font-size:18px}
+      .small {font-size:16px;fill:#64748b}
+      .label {font-size:15px;fill:#64748b;letter-spacing:1.5px}
+      .card {fill:#f8fafc;stroke:#d9e1eb;stroke-width:1.5}
+      .benefit {font-size:19px;font-weight:700;fill:#168078}
+    </style>
+  </defs>
+  <rect width="1440" height="1100" fill="white"/>
+  <text x="56" y="46" class="label">РАЗВИТИЕ ТЕХНОЛОГИИ</text>
+  <text x="56" y="91" class="title">Как усовершенствован сбор данных</text>
+  <text x="56" y="126" class="small">Методика формирования корпуса → ядро сборщика → управление длительной выгрузкой</text>
+  <text x="80" y="175" class="label">УРОВЕНЬ</text>
+  <text x="398" y="175" class="label">РЕАЛИЗОВАННОЕ РЕШЕНИЕ</text>
+  <text x="1040" y="175" class="label">ЧТО ЭТО ДАЁТ</text>
+
+  <rect x="56" y="196" width="1328" height="126" rx="15" class="card"/>
+  <text x="80" y="236" class="head">01 · Состав корпуса</text>
+  <text x="80" y="269" class="small">Методика отбора</text>
+  <text x="398" y="232" class="body">История всех лет + просмотр содержания</text>
+  <text x="398" y="263" class="body">Фиксированные профили на весь период</text>
+  <text x="398" y="294" class="small">Неподходящие источники не подставляются ради плана</text>
+  <path d="M976 257H1016" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1040" y="246" class="benefit">Сопоставимый состав</text>
+  <text x="1040" y="277" class="small">Пробелы явно раскрыты</text>
+
+  <rect x="56" y="338" width="1328" height="126" rx="15" class="card"/>
+  <text x="80" y="378" class="head">02 · Доступ к периоду</text>
+  <text x="80" y="411" class="small">Ядро сборщика</text>
+  <text x="398" y="374" class="body">Поиск границ года по смещениям</text>
+  <text x="398" y="405" class="body">Чтение нужного участка; закреплённые отдельно</text>
+  <text x="398" y="436" class="small">Явно заданный полуоткрытый UTC-интервал</text>
+  <path d="M976 399H1016" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1040" y="388" class="benefit">Адресная выгрузка</text>
+  <text x="1040" y="419" class="small">Без обхода всех новых лет</text>
+
+  <rect x="56" y="480" width="1328" height="126" rx="15" class="card"/>
+  <text x="80" y="520" class="head">03 · Целостность</text>
+  <text x="80" y="553" class="small">Ядро сборщика</text>
+  <text x="398" y="516" class="body">Проверка страниц, ID, дат и опорных страниц</text>
+  <text x="398" y="547" class="body">До трёх подтверждённых восстановлений при росте</text>
+  <text x="398" y="578" class="small">Неподтверждённое изменение стены остаётся ошибкой</text>
+  <path d="M976 541H1016" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1040" y="530" class="benefit">Защитная остановка</text>
+  <text x="1040" y="561" class="small">Неполнота не скрывается</text>
+
+  <rect x="56" y="622" width="1328" height="126" rx="15" fill="#f3f7fd" stroke="#adc4e3" stroke-width="1.5"/>
+  <text x="80" y="662" class="head">04 · Восстановление</text>
+  <text x="80" y="695" class="small">Resume + скрипты запуска</text>
+  <text x="398" y="658" class="body">Готовые файлы сверяются и переиспользуются</text>
+  <text x="398" y="689" class="body">Квота 29 → ограниченные паузы → продолжение</text>
+  <text x="398" y="720" class="small">Без обхода лимитов; ошибка 5 требует участия человека</text>
+  <path d="M976 683H1016" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1040" y="672" class="benefit">Сохранение прогресса</text>
+  <text x="1040" y="703" class="small">Без повторного сбора готового</text>
+
+  <rect x="56" y="764" width="1328" height="126" rx="15" fill="#f1f9f7" stroke="#a4cdc6" stroke-width="1.5"/>
+  <text x="80" y="804" class="head">05 · Изоляция сбоев</text>
+  <text x="80" y="837" class="small">Операционная очередь</text>
+  <text x="398" y="800" class="body">Парное задание → отдельный источник × год</text>
+  <text x="398" y="831" class="body">Ошибка полноты одного не блокирует остальные</text>
+  <text x="398" y="862" class="small">Пропуск остаётся пропуском, не нулём и не «успехом»</text>
+  <path d="M976 825H1016" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1040" y="814" class="benefit">Локальный отказ</text>
+  <text x="1040" y="845" class="small">Общая очередь продолжается</text>
+
+  <rect x="56" y="922" width="1328" height="76" rx="14" fill="#f8fafc" stroke="#d9e1eb" stroke-width="1.5"/>
+  <text x="80" y="954" class="head">Проверяемость на всех этапах</text>
+  <text x="80" y="983" class="small">Исходные тексты · паспорта и статусы · история попыток · контрольные суммы · реестр источник-лет</text>
+  <text x="56" y="1035" class="small">Паузы и очередь отдельных источник-лет — скрипты текущего сбора, не единая функция GUI.</text>
+  <text x="56" y="1064" class="small">Это схема реализованных решений, а не численная оценка ускорения или гарантия снимка стены VK.</text>
+</svg>

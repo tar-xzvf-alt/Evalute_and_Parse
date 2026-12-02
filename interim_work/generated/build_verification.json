@@ -1,0 +1,19 @@
+{
+  "status": "completed_verified",
+  "requested_utc": "2026-11-18T18:21:21.136821+00:00",
+  "new_training": false,
+  "new_llm_calls": 0,
+  "rosstat_associations_computed": false,
+  "completed_utc": "2026-11-18T19:19:02.661069+00:00",
+  "pdf": "interim_work/main.pdf",
+  "pdf_sha256": "4da73242f5d58574fa362611e4c028cec20fc727512a5d78c7b0df75bbb40b49",
+  "pages": 26,
+  "tests_returncode": 0,
+  "unresolved_references": 0,
+  "overfull_boxes": 0,
+  "underfull_messages": 4,
+  "old_evaluation_unchanged": true,
+  "frozen_inputs_unchanged": true,
+  "rendered_preview": "interim_work/build/preview/final-readable-contact-sheet.png",
+  "visual_review_by_assistant": "passed_selected_pages_1_2_5_8_12_15_18_23_26_not_final_editorial_proof"
+}

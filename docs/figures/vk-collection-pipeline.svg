@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Технология формирования корпуса публикаций VK</title>
+  <desc id="desc">Отбор и фиксация источников, поиск границ полуоткрытого годового UTC-интервала, постраничное чтение с отдельной обработкой закреплённых записей, проверка и сохранение. Справа показаны действия операционной очереди при ошибках. Квота вызывает ограниченные паузы, ошибка авторизации требует обновления токена человеком, ошибка полноты сохраняется как незавершённый источник-год. Готовые источники переиспользуются после локальной сверки. VK не предоставляет снимок стены.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#64748b"/></marker>
+    <style>
+      text {font-family:"DejaVu Sans",sans-serif;fill:#243348}
+      .title {font-size:32px;font-weight:700}
+      .head {font-size:22px;font-weight:700}
+      .body {font-size:18px}
+      .small {font-size:16px;fill:#64748b}
+      .label {font-size:15px;fill:#64748b;letter-spacing:1.5px}
+      .card {fill:#f8fafc;stroke:#d9e1eb;stroke-width:1.5}
+      .line {fill:none;stroke:#64748b;stroke-width:2.5;marker-end:url(#arrow)}
+      .num {font-size:18px;font-weight:700;fill:#3467ad;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1440" height="1100" fill="white"/>
+  <text x="56" y="46" class="label">СБОР ДАННЫХ</text>
+  <text x="56" y="91" class="title">Формирование корпуса публикаций VK</text>
+  <text x="56" y="126" class="small">Фиксированные источники · 2020–2024 · без тематического фильтра</text>
+
+  <rect x="56" y="162" width="730" height="124" rx="15" class="card"/>
+  <circle cx="89" cy="197" r="17" fill="#e6eef9"/><text x="89" y="203" class="num">1</text>
+  <text x="120" y="204" class="head">Отбор и фиксация источников</text>
+  <text x="80" y="239" class="body">Поиск → история каждого года → просмотр содержания</text>
+  <text x="80" y="267" class="small">Профили и реестр; пробелы состава раскрываются отдельно</text>
+  <path d="M421 286V318" class="line"/>
+
+  <rect x="56" y="326" width="730" height="124" rx="15" fill="#f3f7fd" stroke="#adc4e3" stroke-width="1.5"/>
+  <circle cx="89" cy="361" r="17" fill="#e6eef9"/><text x="89" y="367" class="num">2</text>
+  <text x="120" y="368" class="head">Поиск границ годового периода</text>
+  <text x="80" y="403" class="body">[1 января; 1 января следующего года), UTC</text>
+  <text x="80" y="431" class="small">Поиск по смещениям; не читаем подряд все более новые годы</text>
+  <path d="M421 450V482" class="line"/>
+
+  <rect x="56" y="490" width="730" height="124" rx="15" fill="#f3f7fd" stroke="#adc4e3" stroke-width="1.5"/>
+  <circle cx="89" cy="525" r="17" fill="#e6eef9"/><text x="89" y="531" class="num">3</text>
+  <text x="120" y="532" class="head">Постраничная выгрузка</text>
+  <text x="80" y="567" class="body">Записи владельца стены, включая его репосты</text>
+  <text x="80" y="595" class="small">Закреплённые — отдельно; пустые подписи сохраняются в JSONL</text>
+  <path d="M421 614V646" class="line"/>
+
+  <rect x="56" y="654" width="730" height="140" rx="15" fill="#f1f9f7" stroke="#a4cdc6" stroke-width="1.5"/>
+  <circle cx="89" cy="689" r="17" fill="#e2f1ed"/><text x="89" y="695" class="num">4</text>
+  <text x="120" y="696" class="head">Контроль и локальная сверка</text>
+  <text x="80" y="731" class="body">ID, даты, порядок, полнота страниц и опорные записи</text>
+  <text x="80" y="759" class="small">Годовые / месячные количества; Excel ↔ JSONL; SHA-256</text>
+  <text x="80" y="782" class="small">Непроверенный источник-год не считается завершённым</text>
+
+  <rect x="842" y="162" width="542" height="632" rx="17" fill="#fffaf0" stroke="#dec99e" stroke-width="1.5"/>
+  <text x="866" y="204" class="head">Восстановление и продолжение</text>
+  <text x="866" y="234" class="small">Операционная очередь: один источник × один год</text>
+  <path d="M786 552H827V276H866" fill="none" stroke="#a88b55" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <text x="866" y="282" class="head">Квота VK · код 29</text>
+  <text x="866" y="315" class="body">Пауза → один проверочный запрос</text>
+  <text x="866" y="343" class="small">При успехе — продолжение; общий срок ограничен</text>
+  <path d="M866 367H1360" stroke="#e5d9bf"/>
+  <text x="866" y="405" class="head">Авторизация · код 5</text>
+  <text x="866" y="438" class="body">Остановка → обновление токена человеком</text>
+  <text x="866" y="466" class="small">Без автоматической смены ключей</text>
+  <path d="M866 490H1360" stroke="#e5d9bf"/>
+  <text x="866" y="528" class="head">Ошибка полноты</text>
+  <text x="866" y="561" class="body">Незавершённый источник-год сохраняется</text>
+  <text x="866" y="589" class="small">Остальные задания продолжаются; это не ноль</text>
+  <path d="M866 613H1360" stroke="#e5d9bf"/>
+  <text x="866" y="651" class="head">Готовые результаты · resume</text>
+  <text x="866" y="684" class="body">Локальная сверка → переиспользование</text>
+  <text x="866" y="712" class="small">Частичный JSONL не дописывается:</text>
+  <text x="866" y="737" class="small">незавершённый источник читается в новые файлы</text>
+  <text x="866" y="771" class="small">Попытки и диагностические журналы сохраняются</text>
+
+  <path d="M421 794V833" class="line"/>
+  <rect x="56" y="842" width="1328" height="132" rx="16" fill="#f1f9f7" stroke="#a4cdc6" stroke-width="1.5"/>
+  <text x="80" y="878" class="head">Проверяемый результат</text>
+  <text x="80" y="914" class="body">JSONL: исходные тексты</text>
+  <text x="534" y="914" class="body">Excel: тексты и метаданные</text>
+  <text x="990" y="914" class="body">Паспорт: файлы и статусы</text>
+  <text x="80" y="947" class="small">Реестр источник-лет и сводка корпуса · идентичность публикации: (group_id, post_id)</text>
+  <path d="M56 1005H1384" stroke="#e0e6ee"/>
+  <text x="56" y="1036" class="small">VK не предоставляет снимок стены; удалённые записи и все изменения восстановить нельзя.</text>
+  <text x="56" y="1064" class="small">Сбор корпуса не запускает LLM-разметку, обучение моделей или расчёт региональных показателей.</text>
+</svg>

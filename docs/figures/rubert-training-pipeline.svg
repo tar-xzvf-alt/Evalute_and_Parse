@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1440"
+   height="1040"
+   viewBox="0 0 1440 1040"
+   role="img"
+   aria-labelledby="title description"
+   version="1.1"
+   id="svg53"
+   sodipodi:docname="rubert-training-pipeline.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview53"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.77596154"
+     inkscape:cx="931.74721"
+     inkscape:cy="571.54895"
+     inkscape:window-width="1920"
+     inkscape:window-height="1052"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg53" />
+  <title
+     id="title">Технология обучения модели A и модели B на основе RuBERT</title>
+  <desc
+     id="description">Корпус четырёх регионов за 2019–2024 годы: группировка повторов и фиксация разбиений до новых запросов Luna, машинные ответы и переиспользованные метки. Модель A обучается на всех 39573 обучающих публикациях, модель B — на 15823 включённых по контрольной разметке. Обе независимо дообучаются из исходного RuBERT. Модель B содержит общий для двух голов кодировщик: четыре оценки и восемь тематических меток. Версии моделей и пороги тем выбираются только по валидации, затем фиксируются и проверяются на тесте. Тест не используется для настройки.</desc>
+  <defs
+     id="defs3">
+    <marker
+       id="arrow"
+       viewBox="0 0 10 10"
+       refX="9"
+       refY="5"
+       markerWidth="8"
+       markerHeight="8"
+       orient="auto-start-reverse">
+      <path
+         d="M 1 1 L 9 5 L 1 9 Z"
+         fill="#64748b"
+         id="path1" />
+    </marker>
+    <marker
+       id="arrow-a"
+       viewBox="0 0 10 10"
+       refX="9"
+       refY="5"
+       markerWidth="8"
+       markerHeight="8"
+       orient="auto-start-reverse">
+      <path
+         d="M 1 1 L 9 5 L 1 9 Z"
+         fill="#3467ad"
+         id="path2" />
+    </marker>
+    <marker
+       id="arrow-b"
+       viewBox="0 0 10 10"
+       refX="9"
+       refY="5"
+       markerWidth="8"
+       markerHeight="8"
+       orient="auto-start-reverse">
+      <path
+         d="M 1 1 L 9 5 L 1 9 Z"
+         fill="#168078"
+         id="path3" />
+    </marker>
+    <style
+       id="style3">
+      text { font-family: &quot;DejaVu Sans&quot;, sans-serif; fill: #243348; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #64748b; }
+      .heading { font-size: 22px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 16px; fill: #64748b; }
+      .tiny { font-size: 15px; fill: #64748b; }
+      .strong { font-weight: 700; }
+      .card { fill: #f8fafc; stroke: #d9e1eb; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; stroke-linejoin: round; }
+      .a { fill: #3467ad; }
+      .b { fill: #168078; }
+    </style>
+  </defs>
+  <rect
+     width="1440"
+     height="1040"
+     fill="#ffffff"
+     id="rect3" />
+  <text
+     x="56"
+     y="43"
+     class="tiny"
+     letter-spacing="2"
+     id="text3" />
+  <text
+     x="56"
+     y="86"
+     class="title"
+     id="text4">Обучение модели A и модели B</text>
+  <text
+     x="56"
+     y="117"
+     class="subtitle"
+     id="text5" />
+  <!-- Preparation: grouping and split assignment precede the new annotation. -->
+  <rect
+     x="56"
+     y="146"
+     width="384"
+     height="136"
+     rx="15"
+     class="card"
+     id="rect5" />
+  <circle
+     cx="87"
+     cy="179"
+     r="15"
+     fill="#e5ebf3"
+     id="circle5" />
+  <text
+     x="87"
+     y="185"
+     text-anchor="middle"
+     class="small strong"
+     id="text6">1</text>
+  <text
+     x="112"
+     y="186"
+     class="heading"
+     id="text7">Исходный корпус VK</text>
+  <text
+     x="80"
+     y="219"
+     class="body"
+     id="text8">306 032 записи</text>
+  <text
+     x="80"
+     y="249"
+     class="small"
+     id="text9">Без тематического фильтра</text>
+  <path
+     d="M 440 214 H 493"
+     class="flow"
+     marker-end="url(#arrow)"
+     id="path9" />
+  <rect
+     x="500"
+     y="146"
+     width="384"
+     height="136"
+     rx="15"
+     class="card"
+     id="rect9" />
+  <circle
+     cx="531"
+     cy="179"
+     r="15"
+     fill="#e5ebf3"
+     id="circle9" />
+  <text
+     x="531"
+     y="185"
+     text-anchor="middle"
+     class="small strong"
+     id="text10">2</text>
+  <text
+     x="556"
+     y="186"
+     class="heading"
+     id="text11">Фиксация выборки</text>
+  <text
+     x="524"
+     y="219"
+     class="body"
+     id="text12">50 000 публикаций</text>
+  <text
+     x="524"
+     y="249"
+     class="small"
+     id="text13" />
+  <text
+     x="524"
+     y="272"
+     class="tiny"
+     id="text14" />
+  <path
+     d="M 884 214 H 937"
+     class="flow"
+     marker-end="url(#arrow)"
+     id="path14" />
+  <rect
+     x="944"
+     y="146"
+     width="440"
+     height="136"
+     rx="15"
+     class="card"
+     id="rect14" />
+  <circle
+     cx="975"
+     cy="179"
+     r="15"
+     fill="#e5ebf3"
+     id="circle14" />
+  <text
+     x="975"
+     y="185"
+     text-anchor="middle"
+     class="small strong"
+     id="text15">3</text>
+  <text
+     x="1000"
+     y="186"
+     class="heading"
+     id="text16">Машинная разметка</text>
+  <text
+     x="968"
+     y="219"
+     class="body"
+     id="text17">openai/gpt-6-luna#low</text>
+  <text
+     x="968"
+     y="249"
+     class="body strong"
+     id="text18">49 442 принятых ответа</text>
+  <text
+     x="968"
+     y="272"
+     class="tiny"
+     id="text19">Проверка формата; 558 входов без меток</text>
+  <!-- Only the training partition feeds the two optimization branches. -->
+  <text
+     x="720"
+     y="318"
+     text-anchor="middle"
+     class="body strong"
+     id="text20">Обучающая часть: 39 573 публикации</text>
+  <path
+     d="M 1164 282 V 340 H 368 V 403"
+     class="flow"
+     marker-end="url(#arrow)"
+     id="path20" />
+  <path
+     d="M 1072 340 V 403"
+     class="flow"
+     marker-end="url(#arrow)"
+     id="path21" />
+  <circle
+     cx="1072"
+     cy="340"
+     r="4"
+     fill="#64748b"
+     id="circle21" />
+  <text
+     x="720"
+     y="375"
+     text-anchor="middle"
+     class="small"
+     id="text21">Две независимые копии исходного RuBERT</text>
+  <!-- Model A: all training publications, including exclusion examples. -->
+  <rect
+     x="56"
+     y="410"
+     width="624"
+     height="264"
+     rx="17"
+     fill="#f3f7fd"
+     stroke="#adc4e3"
+     stroke-width="1.7"
+     id="rect21" />
+  <rect
+     x="56"
+     y="430"
+     width="5"
+     height="44"
+     rx="2"
+     fill="#3467ad"
+     id="rect22" />
+  <text
+     x="80"
+     y="447"
+     class="heading a"
+     id="text22">Модель A · отбор</text>
+  <text
+     x="80"
+     y="476"
+     class="small"
+     id="text23">Все 39 573 обучающие публикации</text>
+  <rect
+     x="80"
+     y="504"
+     width="210"
+     height="112"
+     rx="11"
+     fill="#ffffff"
+     stroke="#adc4e3"
+     stroke-width="1.5"
+     id="rect23" />
+  <text
+     x="185"
+     y="548"
+     text-anchor="middle"
+     class="heading a"
+     id="text24">RuBERT</text>
+  <text
+     x="185"
+     y="578"
+     text-anchor="middle"
+     class="small"
+     id="text25">Отдельные веса</text>
+  <path
+     d="M 290 560 H 331"
+     fill="none"
+     stroke="#3467ad"
+     stroke-width="2.5"
+     marker-end="url(#arrow-a)"
+     id="path25" />
+  <rect
+     x="340"
+     y="504"
+     width="312"
+     height="112"
+     rx="11"
+     fill="#ffffff"
+     stroke="#adc4e3"
+     stroke-width="1.5"
+     id="rect25" />
+  <text
+     x="496"
+     y="540"
+     text-anchor="middle"
+     class="body strong"
+     id="text26">Один из двух классов</text>
+  <text
+     x="496"
+     y="569"
+     text-anchor="middle"
+     class="body"
+     id="text27">Включить / исключить</text>
+  <text
+     x="496"
+     y="596"
+     text-anchor="middle"
+     class="tiny"
+     id="text28" />
+  <text
+     x="80"
+     y="658"
+     class="tiny"
+     id="text29">Текст + регион источника → решение об отборе</text>
+  <!-- Model B uses reference-included training rows, NOT predictions of A. -->
+  <rect
+     x="760"
+     y="410"
+     width="624"
+     height="264"
+     rx="17"
+     fill="#f1f9f7"
+     stroke="#a4cdc6"
+     stroke-width="1.7"
+     id="rect29" />
+  <rect
+     x="760"
+     y="430"
+     width="5"
+     height="44"
+     rx="2"
+     fill="#168078"
+     id="rect30" />
+  <text
+     x="784"
+     y="447"
+     class="heading b"
+     id="text30">Модель B · оценка и темы</text>
+  <text
+     x="784"
+     y="476"
+     class="small"
+     id="text31">15 823 включённых по принятой разметке Luna</text>
+  <rect
+     x="784"
+     y="504"
+     width="210"
+     height="112"
+     rx="11"
+     fill="#ffffff"
+     stroke="#a4cdc6"
+     stroke-width="1.5"
+     id="rect31" />
+  <text
+     x="889"
+     y="548"
+     text-anchor="middle"
+     class="heading b"
+     id="text32">RuBERT</text>
+  <text
+     x="889"
+     y="578"
+     text-anchor="middle"
+     class="small"
+     id="text33">Отдельные веса</text>
+  <path
+     d="M 994 560 H 1014 V 533 H 1041"
+     fill="none"
+     stroke="#168078"
+     stroke-width="2.5"
+     marker-end="url(#arrow-b)"
+     id="path33" />
+  <path
+     d="M 1014 560 V 598 H 1041"
+     fill="none"
+     stroke="#168078"
+     stroke-width="2.5"
+     marker-end="url(#arrow-b)"
+     id="path34" />
+  <circle
+     cx="1014"
+     cy="560"
+     r="3.5"
+     fill="#168078"
+     id="circle34" />
+  <rect
+     x="1050"
+     y="504"
+     width="310"
+     height="58"
+     rx="10"
+     fill="#ffffff"
+     stroke="#a4cdc6"
+     stroke-width="1.5"
+     id="rect34" />
+  <text
+     x="1205"
+     y="529"
+     text-anchor="middle"
+     class="body strong"
+     id="text34">Оценка: один из 4 классов</text>
+  <text
+     x="1205"
+     y="551"
+     text-anchor="middle"
+     class="tiny"
+     id="text35">Кросс-энтропия</text>
+  <rect
+     x="1050"
+     y="574"
+     width="310"
+     height="58"
+     rx="10"
+     fill="#ffffff"
+     stroke="#a4cdc6"
+     stroke-width="1.5"
+     id="rect35" />
+  <text
+     x="1205"
+     y="599"
+     text-anchor="middle"
+     class="body strong"
+     id="text36">Темы: несколько из 8 меток</text>
+  <text
+     x="1205"
+     y="621"
+     text-anchor="middle"
+     class="tiny"
+     id="text37">BCE · веса по обучающей части</text>
+  <text
+     x="784"
+     y="658"
+     class="tiny"
+     id="text38">Общий кодировщик модели B → две выходные головы</text>
+  <!-- Model candidates meet at selection, never at a shared training encoder. -->
+  <path
+     d="M 368 674 V 736 H 720"
+     class="flow"
+     id="path38" />
+  <path
+     d="M 1072 674 V 736 H 720"
+     class="flow"
+     id="path39" />
+  <text
+     x="720"
+     y="711"
+     text-anchor="middle"
+     class="small"
+     id="text39">Сохранённые состояния обеих моделей</text>
+  <circle
+     cx="720"
+     cy="736"
+     r="4"
+     fill="#64748b"
+     id="circle39" />
+  <path
+     d="M 720 736 V 773"
+     class="flow"
+     marker-end="url(#arrow)"
+     id="path40" />
+  <!-- Held-out validation and test never update encoder weights. -->
+  <rect
+     x="56"
+     y="780"
+     width="376"
+     height="140"
+     rx="15"
+     fill="#fffaf0"
+     stroke="#dec99e"
+     stroke-width="1.5"
+     id="rect40" />
+  <text
+     x="80"
+     y="816"
+     class="heading"
+     fill="#805c24"
+     id="text40">Валидационная часть</text>
+  <text
+     x="80"
+     y="849"
+     class="body strong"
+     id="text41">4 935 публикаций</text>
+  <text
+     x="80"
+     y="877"
+     class="small"
+     id="text42">Для модели B: 1 960 включённых</text>
+  <text
+     x="80"
+     y="903"
+     class="tiny"
+     id="text43">Без обновления весов</text>
+  <path
+     d="M 432 850 H 525"
+     class="flow"
+     stroke-dasharray="7 5"
+     marker-end="url(#arrow)"
+     id="path43" />
+  <rect
+     x="532"
+     y="780"
+     width="376"
+     height="140"
+     rx="15"
+     fill="#f8fafc"
+     stroke="#bac7d8"
+     stroke-width="1.5"
+     id="rect43" />
+  <text
+     x="556"
+     y="816"
+     class="heading"
+     id="text44">Выбор и фиксация</text>
+  <text
+     x="556"
+     y="849"
+     class="body"
+     id="text45">Версии модели A и модели B</text>
+  <text
+     x="556"
+     y="877"
+     class="body"
+     id="text46">Пороги тем модели B</text>
+  <text
+     x="556"
+     y="903"
+     class="tiny"
+     id="text47">Только по валидации</text>
+  <path
+     d="M 908 850 H 1025"
+     class="flow"
+     marker-end="url(#arrow)"
+     id="path47" />
+  <rect
+     x="1032"
+     y="780"
+     width="352"
+     height="140"
+     rx="15"
+     fill="#f4f7fa"
+     stroke="#bac7d8"
+     stroke-width="1.5"
+     id="rect47" />
+  <text
+     x="1056"
+     y="816"
+     class="heading"
+     id="text48">Тест моделей и каскада</text>
+  <text
+     x="1056"
+     y="849"
+     class="body"
+     id="text49">4 934 публикации</text>
+  <text
+     x="1056"
+     y="877"
+     class="small"
+     id="text50">Для модели B: 1 901 включённая</text>
+  <text
+     x="1056"
+     y="903"
+     class="tiny"
+     id="text51" />
+  <path
+     d="M 56 951 H 1384"
+     stroke="#e0e6ee"
+     stroke-width="1.3"
+     id="path51" />
+  <text
+     x="56"
+     y="979"
+     class="small"
+     id="text52" />
+  <text
+     x="56"
+     y="1008"
+     class="small"
+     id="text53" />
+</svg>

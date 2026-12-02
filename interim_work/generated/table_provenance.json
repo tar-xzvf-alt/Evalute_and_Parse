@@ -1,0 +1,18 @@
+{
+  "n": 4934,
+  "included": 1901,
+  "excluded": 3033,
+  "assessments": {
+    "unassessable": 701,
+    "negative": 553,
+    "positive": 504,
+    "mixed": 143
+  },
+  "prompt_effect_on_rubert_isolated": false,
+  "source_sha256": {
+    "data/raw/pfo/rubert_multiyear50k_2019_2024_v1/sample50k/continuation_v1/dataset/train.jsonl": "470592f75807a1a1867118ce67c68529965858b73b455a3135c48ac70b477a02",
+    "data/raw/pfo/rubert_multiyear50k_2019_2024_v1/sample50k/continuation_v1/dataset/validation.jsonl": "cf7492cfac16f323bb315518bfea48f38d68091901c80fa3b45fa2208ea28d5f",
+    "data/raw/pfo/rubert_multiyear50k_2019_2024_v1/sample50k/continuation_v1/dataset/test.jsonl": "99aa32ddcbb7017dfd89500f2431836b6e9403c7f7367ab9b8df46a04aec238d",
+    "data/raw/pfo/rubert_multiyear50k_2019_2024_v1/evaluation_v1/metrics_fixed_comparison.json": "f7341c08919730521ee69617769946b7607b3965cee8ecb0e96a4baeebed2082"
+  }
+}

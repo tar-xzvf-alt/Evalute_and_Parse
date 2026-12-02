@@ -29,6 +29,29 @@ def post(pid, date, pinned=False, text="Экономические новост�
 
 
 class WallTests(unittest.TestCase):
+    def test_smaller_traversal_page_keeps_short_page_guard(self):
+        class ShortPageClient(FakeClient):
+            max_count = 50
+
+            def call(self, method, **params):
+                result = super().call(method, **params)
+                if params["offset"] > 0 and params["count"] > self.max_count:
+                    result["items"] = result["items"][:self.max_count]
+                return result
+
+        items = [post(i, 400 - i) for i in range(400)]
+        client = ShortPageClient(items)
+        with self.assertRaisesRegex(CollectionError, "неполная страница"):
+            list(WallPeriod(client, 1, 100, 250).posts())
+        period = WallPeriod(client, 1, 100, 250)
+        period.page_size = 50
+        self.assertEqual(list(period.posts()), [p for p in items if 100 <= p["date"] < 250])
+        client.max_count = 49
+        period = WallPeriod(client, 1, 100, 250)
+        period.page_size = 50
+        with self.assertRaisesRegex(CollectionError, "неполная страница"):
+            list(period.posts())
+
     def test_matches_sequential_with_pinned_and_equal_dates(self):
         cases = [[], [post(1, 2)], [post(1, 100, True)],
                  [post(999, 5, True)] + [post(i, 10 - i // 2) for i in range(20)]]

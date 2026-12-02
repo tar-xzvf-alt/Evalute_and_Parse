@@ -15,6 +15,8 @@ import slovari_parse_itogi
 from openpyxl import Workbook
 import pandas as pd
 from collection_ui import CollectionPanel
+from news_trends_ui import NewsTrendsPanel
+from rubert_annotation_ui import RubertAnnotationPanel
 from ui_theme import prepare_theme, configure_typography
 
 df_left = []
@@ -426,6 +428,20 @@ tabview.add("Прежний сбор")
 tabview.add("API Токен")
 tabview.add("Анализ среза")
 tabview.add("Мониторинг срезов")
+tabview.add("Разметка RuBERT")
+tabview.add("Новости и Росстат")
+
+trends_panel = NewsTrendsPanel(tabview.tab("Новости и Росстат"))
+trends_panel.pack(fill="both", expand=True)
+
+
+def show_rubert_summary(path):
+    trends_panel.set_news(path)
+    tabview.set("Новости и Росстат")
+
+
+annotation_panel = RubertAnnotationPanel(tabview.tab("Разметка RuBERT"), show_rubert_summary)
+annotation_panel.pack(fill="both", expand=True)
 
 
 tab_parse = tabview.tab("Прежний сбор")

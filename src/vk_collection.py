@@ -102,6 +102,8 @@ class WallPeriod:
     common changes, but cannot guarantee a snapshot under simultaneous edits.
     """
 
+    page_size = 100
+
     def __init__(self, client, group_id, start, end):
         if start >= end:
             raise CollectionError("Начало периода должно предшествовать концу.")
@@ -239,7 +241,7 @@ class WallPeriod:
         offset = self.upper + self.shift
         while remaining:
             overlap = 1 if self.last_anchor else 0
-            count = min(100, remaining + overlap)
+            count = min(self.page_size, remaining + overlap)
             try:
                 items = self._request(offset - overlap, count, fresh=True)['items']
             except WallChanged:
